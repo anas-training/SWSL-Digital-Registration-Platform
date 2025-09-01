@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Workers Digital Platform - Proposal</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow-x: hidden;
+        }
+
+        /* Floating particles background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .presentation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        .slide {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            margin: 20px 0;
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15), 0 0 0 1px rgba(255,255,255,0.2);
+            display: none;
+            animation: slideIn 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #f9ca24, #6c5ce7);
+            background-size: 200% 100%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px) scale(0.95);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .slide h1 {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            animation: titlePulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes titlePulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.02); }
+        }
+
+        .slide h2 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 35px;
+            text-align: center;
+            position: relative;
+        }
+
+        .slide h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+            border-radius: 2px;
+        }
+
+        .slide h3 {
+            color: #34495e;
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin: 25px 0 20px 0;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .benefit-card {
+            background: linear-gradient(145deg, #667eea, #764ba2);
+            color: white;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(-45deg);
+            transition: all 0.6s;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(102, 126, 234, 0.6);
+        }
+
+        .benefit-card:hover::before {
+            animation: shimmer 1s ease-in-out;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(-45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(-45deg); }
+        }
+
+        .benefit-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+            animation: iconBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .process-flow {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 40px 0;
+            gap: 20px;
+        }
+
+        .process-step {
+            flex: 1;
+            min-width: 220px;
+            background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+            margin: 15px;
+            border: 3px solid transparent;
+            background-clip: padding-box;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .process-step:hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .process-step::after {
+            content: '→';
+            position: absolute;
+            right: -35px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+            animation: arrowPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes arrowPulse {
+            0%, 100% { transform: translateY(-50%) scale(1); }
+            50% { transform: translateY(-50%) scale(1.2); }
+        }
+
+        .process-step:last-child::after {
+            display: none;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px auto;
+            font-weight: bold;
+            font-size: 1.4rem;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+            animation: numberPulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes numberPulse {
+            from { box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3); }
+            to { box-shadow: 0 12px 30px rgba(102, 126, 234, 0.5); }
+        }
+
+        .navigation {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            margin: 0 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-btn:hover::before {
+            left: 100%;
+        }
+
+        .nav-btn:disabled {
+            background: linear-gradient(135deg, #bdc3c7, #95a5a6);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 4px 15px rgba(189, 195, 199, 0.3);
+        }
+
+        .slide-counter {
+            text-align: center;
+            color: #7f8c8d;
+            margin: 20px 0;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .tech-item {
+            background: linear-gradient(145deg, #ffffff, #f8f9fa);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .tech-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 15px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .tech-item:hover {
+            transform: translateY(-5px);
+            color: white;
+        }
+
+        .tech-item:hover::before {
+            opacity: 1;
+        }
+
+        .timeline {
+            position: relative;
+            margin: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            background: linear-gradient(145deg, #ffffff, #f8f9fa);
+            border: 3px solid transparent;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            margin-left: 70px;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -55px;
+            top: 35px;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            box-shadow: 0 0 0 5px white, 0 0 20px rgba(102, 126, 234, 0.3);
+            animation: timelinePulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes timelinePulse {
+            from { box-shadow: 0 0 0 5px white, 0 0 20px rgba(102, 126, 234, 0.3); }
+            to { box-shadow: 0 0 0 8px white, 0 0 30px rgba(102, 126, 234, 0.5); }
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #00b894, #00a085);
+            color: white;
+            padding: 50px;
+            border-radius: 25px;
+            text-align: center;
+            margin: 40px 0;
+            box-shadow: 0 20px 50px rgba(0, 184, 148, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: ctaGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes ctaGlow {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(145deg, #ffffff, #f8f9fa);
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) rotate(1deg);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: countUp 2s ease-out;
+        }
+
+        @keyframes countUp {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.1;
+            animation: floatUpDown 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatUpDown {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-20px); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px 20px;
+                margin: 15px 0;
+            }
+
+            .slide h1 {
+                font-size: 2.5rem;
+            }
+
+            .slide h2 {
+                font-size: 2rem;
+            }
+
+            .process-flow {
+                flex-direction: column;
+            }
+
+            .process-step::after {
+                display: none;
+            }
+
+            .timeline-item {
+                margin-left: 20px;
+            }
+
+            .timeline::before {
+                left: 10px;
+            }
+
+            .timeline-item::before {
+                left: -15px;
+                width: 20px;
+                height: 20px;
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 4px;
+        }
+
+        .emoji-large {
+            font-size: 5rem;
+            animation: emojiRotate 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes emojiRotate {
+            from { transform: rotate(-5deg) scale(1); }
+            to { transform: rotate(5deg) scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Particles Background -->
+    <div class="particles" id="particles"></div>
+
+    <div class="presentation-container">
+        
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="floating-elements">🚀</div>
+            <h1>🌐 Digital Registration Platform</h1>
+            <div style="text-align: center; margin: 50px 0;">
+                <div class="emoji-large">💡</div>
+                <h2>Modernizing Social Worker Registration in Lebanon</h2>
+                <p style="font-size: 1.4rem; color: #7f8c8d; margin: 30px 0; font-weight: 500;">A comprehensive digital solution for the Social Workers Syndicate</p>
+                <div style="background: linear-gradient(145deg, #ffffff, #f8f9fa); padding: 40px; border-radius: 20px; margin: 40px 0; box-shadow: 0 15px 35px rgba(0,0,0,0.1);">
+                    <h3 style="background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Presented by:</h3>
+                    <p style="font-size: 1.3rem; margin: 15px 0; font-weight: 600;">Social Worker & Data Analyst</p>
+                    <p style="font-size: 1.1rem; color: #7f8c8d; font-weight: 500;">Social Workers Syndicate Member #276</p>
+                    <p style="font-size: 1rem; color: #95a5a6; font-weight: 500; margin-top: 5px;">Lebanon</p>
+                    <div style="background: linear-gradient(135deg, #ff6b6b, #ee5a52); color: white; padding: 15px 30px; border-radius: 50px; display: inline-block; margin-top: 20px; font-weight: bold; box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);">
+                        🆓 100% Free Development Initiative
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Current Challenges -->
+        <div class="slide">
+            <div class="floating-elements">⚠️</div>
+            <h2>📋 Current Challenges</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">📄</div>
+                    <h3>Paper-Based System</h3>
+                    <p>Manual processing leads to delays and errors</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">⏰</div>
+                    <h3>Time-Consuming</h3>
+                    <p>Weeks to process single registration</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">📁</div>
+                    <h3>Document Loss Risk</h3>
+                    <p>Physical documents can be misplaced</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">💰</div>
+                    <h3>Payment Tracking</h3>
+                    <p>Manual receipt management</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">📊</div>
+                    <h3>No Analytics</h3>
+                    <p>Difficult to generate reports</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">🔍</div>
+                    <h3>Member Search</h3>
+                    <p>Hard to verify member status</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Proposed Solution -->
+        <div class="slide">
+            <div class="floating-elements">✨</div>
+            <h2>💡 Our Digital Solution</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <span class="benefit-icon">🖥️</span>
+                    <h3>Online Registration</h3>
+                    <p>Social workers can register from anywhere, anytime</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">☁️</span>
+                    <h3>Document Upload</h3>
+                    <p>Secure digital document submission and storage</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">💳</span>
+                    <h3>Online Payments</h3>
+                    <p>Integrated payment system with instant receipts</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">🏷️</span>
+                    <h3>Digital ID Cards</h3>
+                    <p>Professional membership cards with QR verification</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">📊</span>
+                    <h3>Admin Dashboard</h3>
+                    <p>Complete management system for syndicate staff</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">📱</span>
+                    <h3>Mobile Friendly</h3>
+                    <p>Works perfectly on phones and tablets</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Process Flow -->
+        <div class="slide">
+            <div class="floating-elements">🔄</div>
+            <h2>🔄 Registration Process Flow</h2>
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h4>Online Registration</h4>
+                    <p>Social worker creates account and fills forms</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h4>Document Upload</h4>
+                    <p>Upload certificates, CV, and required documents</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h4>Admin Review</h4>
+                    <p>Syndicate staff review and approve applications</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h4>Payment Process</h4>
+                    <p>Online payment with automatic receipt generation</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">5</div>
+                    <h4>Card Production</h4>
+                    <p>Digital membership card creation and delivery</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Key Benefits -->
+        <div class="slide">
+            <div class="floating-elements">🎯</div>
+            <h2>🎯 Key Benefits for the Syndicate</h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin: 40px 0;">
+                <div style="background: linear-gradient(145deg, #ffffff, #f0f9ff); padding: 35px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1);">
+                    <h3 style="color: #27ae60; font-size: 1.8rem;">✅ Efficiency Gains</h3>
+                    <ul style="font-size: 1.2rem; line-height: 2; margin-top: 20px;">
+                        <li>90% reduction in processing time</li>
+                        <li>Automated document verification</li>
+                        <li>Instant payment confirmation</li>
+                        <li>Real-time status tracking</li>
+                    </ul>
+                </div>
+                <div style="background: linear-gradient(145deg, #ffffff, #f0f4ff); padding: 35px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1);">
+                    <h3 style="color: #2980b9; font-size: 1.8rem;">📊 Better Management</h3>
+                    <ul style="font-size: 1.2rem; line-height: 2; margin-top: 20px;">
+                        <li>Complete member database</li>
+                        <li>Advanced reporting capabilities</li>
+                        <li>Financial tracking and analytics</li>
+                        <li>Search and filter members easily</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin: 30px 0;">
+                <div style="background: linear-gradient(145deg, #ffffff, #fff0f0); padding: 35px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1);">
+                    <h3 style="color: #e74c3c; font-size: 1.8rem;">💰 Cost Savings</h3>
+                    <ul style="font-size: 1.2rem; line-height: 2; margin-top: 20px;">
+                        <li>Reduced paper and printing costs</li>
+                        <li>Less manual labor required</li>
+                        <li>Minimized document storage space</li>
+                        <li>Lower administrative overhead</li>
+                    </ul>
+                </div>
+                <div style="background: linear-gradient(145deg, #ffffff, #f8f0ff); padding: 35px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1);">
+                    <h3 style="color: #8e44ad; font-size: 1.8rem;">🔒 Security & Reliability</h3>
+                    <ul style="font-size: 1.2rem; line-height: 2; margin-top: 20px;">
+                        <li>Secure document storage</li>
+                        <li>Backup and recovery systems</li>
+                        <li>User access controls</li>
+                        <li>Data integrity protection</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Technical Implementation -->
+        <div class="slide">
+            <div class="floating-elements">⚙️</div>
+            <h2>⚙️ Technical Implementation</h2>
+            
+            <h3>Technology Stack</h3>
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <strong>Frontend</strong><br>
+                    HTML5, CSS3, JavaScript
+                </div>
+                <div class="tech-item">
+                    <strong>Backend</strong><br>
+                    PHP (Laravel/CodeIgniter)
+                </div>
+                <div class="tech-item">
+                    <strong>Database</strong><br>
+                    MySQL
+                </div>
+                <div class="tech-item">
+                    <strong>Hosting</strong><br>
+                    Lebanese hosting provider
+                </div>
+                <div class="tech-item">
+                    <strong>Security</strong><br>
+                    SSL certificates, encryption
+                </div>
+                <div class="tech-item">
+                    <strong>Payments</strong><br>
+                    Lebanese payment gateways
+                </div>
+            </div>
+
+            <h3>Special Features for Lebanon</h3>
+            <div style="background: linear-gradient(145deg, #ffffff, #f8f9fa); padding: 30px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); margin: 25px 0;">
+                <ul style="font-size: 1.3rem; line-height: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <li>🌍 Arabic language support</li>
+                    <li>📱 Mobile-responsive design</li>
+                    <li>🏦 Lebanese payment integration</li>
+                    <li>🇱🇧 Local address formats</li>
+                    <li>💾 Local data hosting</li>
+                    <li>🔐 Privacy compliance</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 7: Implementation Timeline -->
+        <div class="slide">
+            <div class="floating-elements">📅</div>
+            <h2>📅 Implementation Timeline</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3 style="color: #27ae60; font-size: 1.6rem;">Phase 1: Planning & Design (4-6 weeks)</h3>
+                    <ul style="font-size: 1.1rem; line-height: 1.8; margin-top: 15px;">
+                        <li>Requirements gathering with syndicate staff</li>
+                        <li>User interface design and approval</li>
+                        <li>Database structure design</li>
+                        <li>Technical architecture planning</li>
+                    </ul>
+                </div>
+                
+                <div class="timeline-item">
+                    <h3 style="color: #3498db; font-size: 1.6rem;">Phase 2: Core Development (8-10 weeks)</h3>
+                    <ul style="font-size: 1.1rem; line-height: 1.8; margin-top: 15px;">
+                        <li>User registration and login system</li>
+                        <li>Document upload functionality</li>
+                        <li>Admin review dashboard</li>
+                        <li>Basic payment integration</li>
+                    </ul>
+                </div>
+                
+                <div class="timeline-item">
+                    <h3 style="color: #e74c3c; font-size: 1.6rem;">Phase 3: Advanced Features (6-8 weeks)</h3>
+                    <ul style="font-size: 1.1rem; line-height: 1.8; margin-top: 15px;">
+                        <li>Payment gateway integration</li>
+                        <li>Receipt generation system</li>
+                        <li>Membership card design and production</li>
+                        <li>Reporting and analytics</li>
+                    </ul>
+                </div>
+                
+                <div class="timeline-item">
+                    <h3 style="color: #9b59b6; font-size: 1.6rem;">Phase 4: Testing & Launch (4-6 weeks)</h3>
+                    <ul style="font-size: 1.1rem; line-height: 1.8; margin-top: 15px;">
+                        <li>Comprehensive testing with real data</li>
+                        <li>Staff training sessions</li>
+                        <li>Pilot launch with select members</li>
+                        <li>Full platform deployment</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Resources & Support -->
+        <div class="slide">
+            <div class="floating-elements">🤝</div>
+            <h2>🤝 Resources & Support</h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+                <div style="background: linear-gradient(145deg, #ffffff, #f0fdf4); padding: 35px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1);">
+                    <h3 style="color: #2c3e50; font-size: 1.8rem;">💼 What We Provide</h3>
+                    <ul style="font-size: 1.2rem; line-height: 2; margin-top: 20px;">
+                        <li>Complete system development</li>
+                        <li>User interface design</li>
+                        <li>Database setup and management</li>
+                        <li>Staff training materials</li>
+                        <li>Technical documentation</li>
+                        <li>Initial system maintenance</li>
+                    </ul>
+                </div>
+                
+                <div style="background: linear-gradient(145deg, #ffffff, #fefdf0); padding: 35px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1);">
+                    <h3 style="color: #2c3e50; font-size: 1.8rem;">🏢 Syndicate Provides</h3>
+                    <ul style="font-size: 1.2rem; line-height: 2; margin-top: 20px;">
+                        <li>Requirements and feedback</li>
+                        <li>Access to existing data</li>
+                        <li>Staff availability for training</li>
+                        <li>Hosting and domain costs</li>
+                        <li>Payment gateway setup</li>
+                        <li>Testing participation</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="cta-section" style="margin-top: 40px;">
+                <h3 style="font-size: 2.2rem;">🆓 100% Free Development</h3>
+                <p style="font-size: 1.3rem; margin-top: 15px;">This is a pro bono initiative to serve our professional community</p>
+            </div>
+        </div>
+
+        <!-- Slide 9: Expected Impact -->
+        <div class="slide">
+            <div class="floating-elements">📈</div>
+            <h2>📈 Expected Impact</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">90%</div>
+                    <h4>Time Reduction</h4>
+                    <p>Faster registration process</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <h4>Digital Records</h4>
+                    <p>Paperless documentation</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <h4>Accessibility</h4>
+                    <p>Always available online</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">50%</div>
+                    <h4>Cost Reduction</h4>
+                    <p>Lower administrative costs</p>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 50px; font-size: 2rem; text-align: center;">Long-term Benefits:</h3>
+            <div style="background: linear-gradient(145deg, #ffffff, #f8f9fa); padding: 35px; border-radius: 20px; margin: 30px 0; box-shadow: 0 15px 35px rgba(0,0,0,0.1);">
+                <ul style="font-size: 1.3rem; line-height: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <li>🏆 Enhanced professional image</li>
+                    <li>😊 Improved member satisfaction</li>
+                    <li>📊 Better strategic decision making</li>
+                    <li>🚀 Foundation for future services</li>
+                    <li>⚡ Increased operational efficiency</li>
+                    <li>🥇 Competitive advantage gained</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 10: Call to Action -->
+        <div class="slide">
+            <div class="floating-elements">🚀</div>
+            <h2>🚀 Ready to Transform?</h2>
+            
+            <div class="cta-section">
+                <div class="emoji-large">🌟</div>
+                <h3 style="margin-bottom: 25px; font-size: 2.5rem;">Let's Modernize the Social Workers Syndicate Together!</h3>
+                <p style="font-size: 1.4rem; margin: 25px 0;">This digital transformation will position our syndicate as a leader in professional services</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin: 40px 0;">
+                <div style="background: linear-gradient(135deg, #2ecc71, #27ae60); color: white; padding: 35px; border-radius: 20px; text-align: center; box-shadow: 0 20px 50px rgba(46, 204, 113, 0.3);">
+                    <h4 style="font-size: 1.8rem;">✅ Next Steps</h4>
+                    <ul style="list-style: none; font-size: 1.3rem; line-height: 2; margin-top: 20px;">
+                        <li>📋 Review and approve proposal</li>
+                        <li>👥 Assign project liaison</li>
+                        <li>📅 Schedule planning meetings</li>
+                        <li>🚀 Begin development phase</li>
+                    </ul>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, #3498db, #2980b9); color: white; padding: 35px; border-radius: 20px; text-align: center; box-shadow: 0 20px 50px rgba(52, 152, 219, 0.3);">
+                    <h4 style="font-size: 1.8rem;">📞 Contact Information</h4>
+                    <p style="font-size: 1.3rem; line-height: 2; margin-top: 20px;">
+                        🗣️ Ready to discuss this proposal<br>
+                        ❓ Available for questions and planning<br>
+                        📊 Let's schedule a detailed presentation<br>
+                        <strong>💪 Committed to making this happen!</strong>
+                    </p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin: 40px 0;">
+                <div class="emoji-large">🙏</div>
+                <h3 style="background: linear-gradient(135deg, #e74c3c, #c0392b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 2.2rem;">Thank you for considering this initiative!</h3>
+                <p style="font-size: 1.4rem; color: #7f8c8d; margin-top: 20px; font-weight: 500;">Together, we can bring the Social Workers Syndicate into the digital age</p>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn" onclick="previousSlide()">⬅ Previous</button>
+            <button class="nav-btn" onclick="nextSlide()">Next ➡</button>
+        </div>
+        
+        <div class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">10</span>
+        </div>
+    </div>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Random size between 2px and 8px
+                const size = Math.random() * 6 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                
+                // Random position
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                
+                // Random animation duration
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+            document.getElementById('currentSlide').textContent = index + 1;
+            
+            // Update navigation buttons
+            const prevBtn = document.querySelector('.nav-btn[onclick="previousSlide()"]');
+            const nextBtn = document.querySelector('.nav-btn[onclick="nextSlide()"]');
+            
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === totalSlides - 1;
+        }
+
+        function nextSlide() {
+            if (currentSlideIndex < totalSlides - 1) {
+                currentSlideIndex++;
+                showSlide(currentSlideIndex);
+            }
+        }
+
+        function previousSlide() {
+            if (currentSlideIndex > 0) {
+                currentSlideIndex--;
+                showSlide(currentSlideIndex);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight') nextSlide();
+            if (event.key === 'ArrowLeft') previousSlide();
+            if (event.key === ' ') {
+                event.preventDefault();
+                nextSlide();
+            }
+        });
+
+        // Initialize
+        createParticles();
+        showSlide(0);
+    </script>
+</body>
+</html>
